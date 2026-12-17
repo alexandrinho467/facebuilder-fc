@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FaceBuilder FC · Receita de sliders do rosto</title>
+<meta name="theme-color" content="#05060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#05060a; --panel:#0c1017; --panel2:#111722; --line:#1b2431; --chalk:#eef2f6; --muted:#8793a4;
+  --lime:#c6ff2e; --mint:#52f0c0; --cyan:#3cc8ff; --warn:#ffb020; --bad:#ff5a6a;
+  --grad:linear-gradient(100deg,#c6ff2e 0%,#7bf29a 55%,#52f0c0 100%);
+  --disp:"Chakra Petch",ui-sans-serif,system-ui,sans-serif;
+  --body:"Public Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--ink)}
+body{font-family:var(--body);color:var(--chalk);background:
+  radial-gradient(900px 420px at 85% -10%,rgba(198,255,46,.09),transparent 60%),
+  radial-gradient(700px 400px at -10% 10%,rgba(60,200,255,.07),transparent 60%),var(--ink);
+  min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--disp);font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:7px;background:var(--grad);display:grid;place-items:center;color:#06100a;font-style:normal;font-size:13px;font-weight:700}
+.brand small{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.1em;font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:10px;font-family:var(--disp);font-weight:600;letter-spacing:.07em;text-transform:uppercase;font-size:13px;transition:transform .15s,filter .15s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--grad);color:#07120b;box-shadow:0 8px 28px -10px rgba(198,255,46,.55)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--panel2);border:1px solid var(--line)}
+.btn.sec:hover{border-color:#2c3a4d}
+.btn.ghost{color:var(--muted);padding:9px 12px}
+.btn.ghost:hover{color:var(--chalk)}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--lime);text-transform:uppercase}
+h1{font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;font-size:clamp(30px,5.2vw,54px)}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:560px;margin-top:12px}
+.hero{padding:20px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{font-size:clamp(22px,3.4vw,34px)}
+.hero .status{margin:0}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:14px}
+.status b{width:8px;height:8px;border-radius:50%;background:var(--warn)}
+.status.ok b{background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.status.err b{background:var(--bad)}
+.grid{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:start;padding-bottom:70px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.stage{padding:14px;position:sticky;top:12px}
+@media(max-width:900px){.stage{position:static}}
+.drop{border:1.5px dashed #2a3748;border-radius:12px;padding:34px 18px;text-align:center;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--lime);background:rgba(198,255,46,.05)}
+.drop .ico{width:54px;height:54px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;margin:0 auto 12px}
+.drop h3{font-family:var(--disp);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
+.drop p{color:var(--muted);font-size:13px;margin:6px 0 16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.view{position:relative;border-radius:12px;overflow:hidden;background:#000;line-height:0}
+.view canvas,.view video,.view img{width:100%;height:auto;display:block}
+.view .ov{position:absolute;inset:0}
+.view video{transform:scaleX(-1);aspect-ratio:4/3;object-fit:cover}
+.oval{position:absolute;left:50%;top:50%;width:52%;height:78%;transform:translate(-50%,-50%);border:2px solid rgba(198,255,46,.8);border-radius:50%;box-shadow:0 0 0 999px rgba(0,0,0,.45)}
+.tips{margin-top:14px;font-size:12.5px;color:var(--muted);display:grid;gap:5px}
+.tips li{list-style:none;display:flex;gap:8px}.tips li:before{content:"›";color:var(--lime);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:5px 9px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{color:var(--lime);border-color:rgba(198,255,46,.3)}
+.chip.warn{color:var(--warn);border-color:rgba(255,176,32,.35)}
+.chip.bad{color:var(--bad);border-color:rgba(255,90,106,.35)}
+.ctl{display:grid;gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.ctl label{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);cursor:pointer}
+.ctl input[type=checkbox]{accent-color:var(--lime);width:16px;height:16px}
+.ctl .rng{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.ctl .rng div{display:flex;justify-content:space-between}
+.ctl input[type=range]{width:100%;accent-color:var(--lime)}
+.ctl input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--chalk);font:inherit;font-size:14px}
+.ctl input[type=text]:focus{outline:1.5px solid var(--lime);border-color:transparent}
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.res-head h2{font-family:var(--disp);font-size:26px;text-transform:uppercase;letter-spacing:-.005em}
+.eye{display:flex;align-items:center;gap:10px;padding:12px 14px;margin-bottom:14px}
+.eye .sw{width:30px;height:30px;border-radius:50%;border:2px solid #fff3;flex:none}
+.eye b{font-family:var(--disp);font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+.eye span{font-size:12.5px;color:var(--muted)}
+.hl{padding:14px;margin-bottom:14px}
+.hl h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:9px;font-weight:500}
+.hl .chips{margin:0}
+.chip.hi{color:var(--chalk);background:rgba(198,255,46,.09);border-color:rgba(198,255,46,.28)}
+details.zg{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.zg>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-family:var(--disp);font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.05em}
+details.zg>summary::-webkit-details-marker{display:none}
+details.zg>summary small{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+details.zg>summary:after{content:"+";color:var(--lime);font-size:20px;margin-left:12px}
+details.zg[open]>summary:after{content:"–"}
+.zone{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.zone h5{font-size:13.5px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.zone h5 span{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.04em}
+.sl{display:grid;grid-template-columns:86px 1fr 52px;gap:10px;align-items:center;padding:5px 0}
+.sl .nm{font-size:12.5px;color:var(--muted)}
+.trk{position:relative;height:8px;border-radius:5px;background:#161e2a}
+.trk:before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:#3a4a60}
+.trk i{position:absolute;top:0;bottom:0;border-radius:5px}
+.trk i.p{background:linear-gradient(90deg,#9ef03a,var(--lime));box-shadow:0 0 12px rgba(198,255,46,.35)}
+.trk i.n{background:linear-gradient(90deg,var(--cyan),#2d9bd6);box-shadow:0 0 12px rgba(60,200,255,.3)}
+.sl.man .trk i{display:none}
+.sl input[type=number]{width:52px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--chalk);font-family:var(--mono);font-weight:600;font-size:13px;padding:5px 4px;text-align:center;-moz-appearance:textfield}
+.sl input::-webkit-outer-spin-button,.sl input::-webkit-inner-spin-button{-webkit-appearance:none}
+.sl.man input{color:var(--muted)}
+.sl.ov input{border-color:var(--mint);color:var(--mint)}
+.sl .tag{display:none}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:2px 2px 12px}
+.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .l1:before{background:var(--lime)}.legend .l2:before{background:var(--cyan)}.legend .l3:before{background:#3a4a60}
+.note{font-size:12.5px;color:var(--muted);padding:12px 14px;margin-top:6px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.empty{padding:46px 24px;text-align:center;color:var(--muted)}
+.empty h3{font-family:var(--disp);color:var(--chalk);font-size:20px;text-transform:uppercase;margin-bottom:6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;text-align:left}
+.steps div{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.steps b{font-family:var(--mono);color:var(--lime);font-size:12px}
+.steps p{font-size:12.5px;margin-top:4px}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.saved{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:20}
+.saved.on{display:flex}
+.saved .box{width:min(560px,100%);max-height:85vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.saved h3{font-family:var(--disp);text-transform:uppercase;font-size:20px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.si{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel2)}
+.si img{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#000}
+.si div{flex:1;min-width:0}.si b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.si small{color:var(--muted);font-size:12px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--chalk);color:#06100a;font-weight:600;font-size:13.5px;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid #0004;border-top-color:#06100a;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><i>FB</i> FaceBuilder <small>FC</small></div>
+    <button class="btn sec" id="btnSaved">Minhas receitas <span id="savedCount" class="chip" style="padding:1px 7px">0</span></button>
+  </header>
+
+  <section class="hero">
+    <h1>Escaneie o rosto. <em>Receba os sliders.</em></h1>
+    <div class="status" id="status"><b></b><span>Carregando o modelo de rosto…</span></div>
+  </section>
+
+  <main class="grid">
+    <aside class="card stage" id="stage">
+      <div id="pick">
+        <div class="drop" id="drop">
+          <div class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c6ff2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+          <h3>Foto do rosto</h3>
+          <p>Arraste uma imagem aqui, envie do aparelho ou use a câmera.</p>
+          <div class="row">
+            <button class="btn pri" id="btnFile">Enviar foto</button>
+            <button class="btn sec" id="btnCam">Usar câmera</button>
+          </div>
+          <input type="file" id="file" accept="image/*" class="hidden">
+        </div>
+        <ul class="tips">
+          <li>De frente, olhando para a câmera, rosto neutro.</li>
+          <li>Cabelo fora da testa e das sobrancelhas. Sem óculos.</li>
+          <li>Luz uniforme, sem sombra forte de um lado só.</li>
+          <li>Boca fechada, sem sorrir. Rosto ocupando boa parte da foto.</li>
+        </ul>
+      </div>
+
+      <div id="cam" class="hidden">
+        <div class="view"><video id="video" playsinline muted></video><div class="oval"></div></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn pri" id="btnShot">Capturar</button>
+          <button class="btn ghost" id="btnCamOff">Cancelar</button>
+        </div>
+      </div>
+
+      <div id="shown" class="hidden">
+        <div class="view" id="viewBox"><canvas id="cv"></canvas><canvas id="ov" class="ov"></canvas><img id="thumbView" class="hidden" alt=""></div>
+        <div class="chips" id="quality"></div>
+        <div class="ctl">
+          <div class="rng"><div><span>Intensidade dos ajustes</span><b id="sensVal" style="color:var(--chalk)">100%</b></div><input type="range" id="sens" min="50" max="200" step="5" value="100"></div>
+          <label><input type="checkbox" id="optDots" checked> Mostrar pontos do rosto</label>
+          <label><input type="checkbox" id="optFlip"> Inverter o lado (esquerda/direita)</label>
+          <label><input type="checkbox" id="optAll"> Mostrar também os sliders que ficam em 50</label>
+          <div class="row" style="justify-content:flex-start">
+            <button class="btn sec" id="btnNew">Outra foto</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section id="out">
+      <div class="card empty" id="emptyOut">
+        <h3>Sua receita aparece aqui</h3>
+        <p>Depois do scan você vê cada zona do rosto com os valores de 0 a 100.</p>
+        <div class="steps">
+          <div><b>01</b><p>Envie ou tire a foto.</p></div>
+          <div><b>02</b><p>Confira os pontos no rosto.</p></div>
+          <div><b>03</b><p>Copie os valores no jogo e ajuste no olho.</p></div>
+        </div>
+      </div>
+      <div id="result" class="hidden"></div>
+    </section>
+  </main>
+
+  <footer>
+    Os valores são uma estimativa a partir das proporções da foto. No jogo, escolha a cabeça base mais parecida e compare lado a lado. Nada sai do seu aparelho: a foto não é enviada para nenhum servidor.
+  </footer>
+</div>
+
+<div class="saved" id="savedModal"><div class="box">
+  <h3>Minhas receitas <button class="btn ghost" id="btnSavedClose">Fechar</button></h3>
+  <div id="savedList"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import {FaceLandmarker, FilesetResolver} from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+
+/* ---------- Modelo de rosto ---------- */
+const WASM = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+const MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+let landmarker = null, loading = null;
+function setStatus(txt, cls){const s=document.getElementById('status');s.className='status '+(cls||'');s.querySelector('span').textContent=txt}
+function getLandmarker(){
+  if(landmarker) return Promise.resolve(landmarker);
+  if(loading) return loading;
+  loading = (async()=>{
+    const fs = await FilesetResolver.forVisionTasks(WASM);
+    const mk = d => FaceLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:MODEL,delegate:d},runningMode:"IMAGE",numFaces:2});
+    try{ landmarker = await mk("GPU"); }catch(e){ landmarker = await mk("CPU"); }
+    return landmarker;
+  })();
+  loading.then(()=>setStatus("Modelo pronto. Tudo roda no seu navegador.","ok"))
+         .catch(e=>{loading=null;setStatus("Não consegui carregar o modelo. Confira a internet e recarregue a página.","err");console.error(e)});
+  return loading;
+}
+
+/* ---------- Medidas do rosto ---------- */
+// Pontos do MediaPipe Face Mesh. Tudo é dividido pela largura (W) ou altura (H) do rosto,
+// então o tamanho da foto e a distância da câmera não importam.
+function prepare(lm,w,h){
+  let P = lm.map(p=>({x:p.x*w,y:p.y*h,z:p.z*w}));
+  const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const rc=mid(P[33],P[133]), lc=mid(P[263],P[362]);
+  const a=Math.atan2(lc.y-rc.y,lc.x-rc.x), c=mid(rc,lc), cs=Math.cos(a), sn=Math.sin(a);
+  P = P.map(p=>{const dx=p.x-c.x,dy=p.y-c.y;return {x:c.x+dx*cs+dy*sn,y:c.y-dx*sn+dy*cs,z:p.z}});
+  return {P, rollDeg:a*180/Math.PI};
+}
+function features(P){
+  const X=i=>P[i].x,Y=i=>P[i].y,Z=i=>P[i].z;
+  const d=(a,b)=>Math.hypot(X(a)-X(b),Y(a)-Y(b));
+  const W=d(234,454), H=d(10,152);
+  const eyeY=(Y(33)+Y(133)+Y(263)+Y(362))/4;
+  const span=Y(152)-eyeY;
+  const midX=(X(234)+X(454))/2;
+  const eyeW=(d(33,133)+d(263,362))/2;
+  const eyeOpen=(d(159,145)+d(386,374))/2;
+  const arch=(i,pk,o)=>{const t=(X(pk)-X(i))/(X(o)-X(i));const yl=Y(i)+t*(Y(o)-Y(i));return (yl-Y(pk))/d(i,o)};
+  const rcx=(X(33)+X(133))/2, lcx=(X(263)+X(362))/2;
+  const yaw=Math.atan2(Z(454)-Z(234),X(454)-X(234))*180/Math.PI;
+  const pitch=Math.atan2(Z(152)-Z(10),Y(152)-Y(10))*180/Math.PI;
+  return {
+    fw:W/H,
+    templeW:d(21,251)/W,
+    templeY:(Y(152)-(Y(21)+Y(251))/2)/H,
+    foreheadH:(Y(9)-Y(10))/H,
+    foreheadW:d(54,284)/W,
+    browSpan:d(70,300)/W,
+    browGap:d(107,336)/W,
+    browY:(((Y(159)+Y(386))/2)-((Y(105)+Y(334))/2))/H,
+    browInnerY:(((Y(133)+Y(362))/2)-((Y(107)+Y(336))/2))/H,
+    browOuterY:(((Y(33)+Y(263))/2)-((Y(70)+Y(300))/2))/H,
+    browArch:(arch(107,105,70)+arch(336,334,300))/2,
+    eyeSpacing:(lcx-rcx)/W,
+    eyeLine:span/H,
+    eyeW:eyeW/W,
+    eyeOpen:eyeOpen/eyeW,
+    socketSpan:d(33,263)/W,
+    browToLid:(((Y(145)+Y(374))/2)-((Y(105)+Y(334))/2))/H,
+    bridgeW:d(133,362)/W,
+    noseLen:(Y(2)-Y(168))/H,
+    noseW:d(129,358)/W,
+    noseTipY:(Y(1)-eyeY)/span,
+    noseProj:((Z(234)+Z(454))/2-Z(1))/W,
+    noseX:(X(1)-midX)/W,
+    cheekW:d(205,425)/W,
+    cheekY:(Y(205)-eyeY)/span,
+    upperLip:(Y(13)-Y(0))/H,
+    lowerLip:(Y(17)-Y(14))/H,
+    lipFull:(Y(17)-Y(0))/d(61,291),
+    mouthW:d(61,291)/W,
+    mouthY:(Y(13)-Y(2))/(Y(152)-Y(2)),
+    mouthX:((X(61)+X(291))/2-midX)/W,
+    chinW:d(149,378)/W,
+    chinUpW:d(176,400)/W,
+    chinH:(Y(152)-Y(17))/H,
+    chinX:(X(152)-midX)/W,
+    jawW:d(58,288)/W,
+    jawMidW:d(132,361)/W,
+    jawLowW:d(172,397)/W,
+    jawAng:d(172,397)/d(58,288),
+    jawY:(Y(58)-eyeY)/span,
+    _yaw:yaw,_pitch:pitch
+  };
+}
+
+/* Média e desvio de cada medida (calibrado com fotos reais de frente). */
+const STATS = {"fw":{"m":0.83504,"sd":0.03851},"templeW":{"m":0.9371,"sd":0.01103},"templeY":{"m":0.82639,"sd":0.014},"foreheadH":{"m":0.19993,"sd":0.01741},"foreheadW":{"m":0.84845,"sd":0.01337},"browSpan":{"m":0.8132,"sd":0.0244},"browGap":{"m":0.20575,"sd":0.01726},"browY":{"m":0.10187,"sd":0.0212},"browInnerY":{"m":0.12344,"sd":0.02223},"browOuterY":{"m":0.07944,"sd":0.01371},"browArch":{"m":0.14564,"sd":0.0248},"eyeSpacing":{"m":0.43216,"sd":0.0202},"eyeLine":{"m":0.68578,"sd":0.00992},"eyeW":{"m":0.18775,"sd":0.01194},"eyeOpen":{"m":0.2834,"sd":0.03522},"socketSpan":{"m":0.61941,"sd":0.0299},"browToLid":{"m":0.14482,"sd":0.02348},"bridgeW":{"m":0.24493,"sd":0.01434},"noseLen":{"m":0.29085,"sd":0.01209},"noseW":{"m":0.31833,"sd":0.02366},"noseTipY":{"m":0.34354,"sd":0.03199},"noseProj":{"m":0.70402,"sd":0.02508},"noseX":{"m":-0.05957,"sd":0.04542},"cheekW":{"m":0.59939,"sd":0.02775},"cheekY":{"m":0.34234,"sd":0.01569},"upperLip":{"m":0.03132,"sd":0.00951},"lowerLip":{"m":0.05406,"sd":0.00805},"lipFull":{"m":0.34004,"sd":0.0695},"mouthW":{"m":0.42483,"sd":0.05707},"mouthY":{"m":0.28113,"sd":0.04511},"mouthX":{"m":-0.03623,"sd":0.0298},"chinW":{"m":0.45562,"sd":0.01277},"chinUpW":{"m":0.33152,"sd":0.01006},"chinH":{"m":0.20959,"sd":0.0262},"chinX":{"m":-0.04723,"sd":0.03474},"jawW":{"m":0.90201,"sd":0.01392},"jawMidW":{"m":0.96229,"sd":0.01142},"jawLowW":{"m":0.81112,"sd":0.01483},"jawAng":{"m":0.8992,"sd":0.00568},"jawY":{"m":0.57296,"sd":0.02762},"_yaw":{"m":-4.15728,"sd":3.29201},"_pitch":{"m":4.88336,"sd":4.2794}};
+
+/* ---------- Zonas do criador de rosto (padrão 50 em tudo) ---------- */
+const AX = {largura:"Largura",altura:"Altura",profundidade:"Projeção",forma:"Forma",lateral:"Lado",inclinacao:"Inclinação",tamanho:"Tamanho"};
+const GROUPS = [
+ {n:"Crânio e testa",z:[
+  ["cranio_geral","Crânio",["largura","altura","inclinacao","forma","lateral"]],
+  ["coroa_cranio","Coroa do crânio",["largura","altura","profundidade","forma","lateral"]],
+  ["cranio_anterior","Crânio anterior",["largura","altura","profundidade","forma","lateral"]],
+  ["temploslos","Têmporas",["largura","altura","profundidade","forma"]],
+  ["testa_inferior","Parte inferior da testa",["largura","altura","profundidade","forma"]],
+  ["testa_superior","Parte superior da testa",["largura","profundidade","inclinacao","forma","lateral"]]]},
+ {n:"Sobrancelhas",z:[
+  ["sobrancelhas","Sobrancelhas",["largura","altura","profundidade","forma"]],
+  ["centro_sobrancelhas","Centro das sobrancelhas",["largura","altura","profundidade","forma","lateral"]],
+  ["extremidade_sobrancelhas","Extremidade superior das sobrancelhas",["largura","altura","profundidade","forma"]]]},
+ {n:"Olhos",z:[
+  ["olhos","Olhos",["largura","altura","profundidade","tamanho"]],
+  ["orbitas_oculares","Órbitas oculares",["largura","altura","profundidade","tamanho"]]]},
+ {n:"Orelhas",z:[["orelhas","Orelhas",["largura","altura","profundidade","tamanho","lateral"]]]},
+ {n:"Nariz",z:[
+  ["cana_nariz_laterais","Laterais da cana do nariz",["largura","altura","profundidade","forma"]],
+  ["cana_nariz_centro","Centro da cana do nariz",["largura","altura","profundidade","forma","lateral"]],
+  ["cana_nariz_superior","Cana do nariz superior",["largura","altura","profundidade","forma","lateral"]],
+  ["nariz_geral","Nariz",["largura","altura","profundidade","forma","lateral"]]]},
+ {n:"Bochechas",z:[["bochechas","Bochechas",["largura","altura","profundidade","forma"]]]},
+ {n:"Boca",z:[
+  ["boca_superior_exterior","Parte superior do exterior da boca",["largura","altura","profundidade","forma"]],
+  ["boca_geral","Boca",["largura","altura","profundidade","forma","lateral"]]]},
+ {n:"Queixo e maxilar",z:[
+  ["queixo_geral","Queixo",["largura","altura","profundidade","forma","lateral"]],
+  ["queixo_superior","Queixo superior",["largura","altura","profundidade","forma","lateral"]],
+  ["maxilar","Maxilar",["largura","altura","profundidade","forma"]],
+  ["maxilar_superior_interior","Parte superior do maxilar interior",["largura","altura","profundidade","forma"]],
+  ["mandibula_inferior_interior","Parte inferior da mandíbula interior",["largura","altura","profundidade","forma"]]]},
+ {n:"Dentes",z:[
+  ["dentes_superiores","Dentes superiores",["largura","altura"]],
+  ["dentes_inferiores","Dentes inferiores",["largura","altura"]]]}
+];
+// zona.eixo -> [medida, sinal]. Sinal -1 inverte (ex.: rosto mais largo = altura menor).
+const MAP = {
+ "cranio_geral.largura":["fw",1],"cranio_geral.altura":["fw",-1],
+ "coroa_cranio.largura":["foreheadW",1],
+ "temploslos.largura":["templeW",1],"temploslos.altura":["templeY",1],
+ "testa_inferior.largura":["browSpan",1],"testa_inferior.altura":["browOuterY",1],
+ "testa_superior.largura":["foreheadW",1],"testa_superior.forma":["foreheadH",1],
+ "sobrancelhas.largura":["browSpan",1],"sobrancelhas.altura":["browY",1],"sobrancelhas.forma":["browArch",1],
+ "centro_sobrancelhas.largura":["browGap",1],"centro_sobrancelhas.altura":["browInnerY",1],
+ "extremidade_sobrancelhas.altura":["browOuterY",1],
+ "olhos.largura":["eyeSpacing",1],"olhos.altura":["eyeLine",1],"olhos.tamanho":["eyeW",1],
+ "orbitas_oculares.largura":["socketSpan",1],"orbitas_oculares.altura":["browToLid",1],"orbitas_oculares.tamanho":["eyeOpen",1],
+ "cana_nariz_laterais.largura":["bridgeW",1],
+ "cana_nariz_centro.altura":["noseLen",1],
+ "nariz_geral.largura":["noseW",1],"nariz_geral.altura":["noseTipY",-1],"nariz_geral.profundidade":["noseProj",1],"nariz_geral.lateral":["noseX",1],
+ "bochechas.largura":["cheekW",1],"bochechas.altura":["cheekY",-1],
+ "boca_superior_exterior.altura":["upperLip",1],
+ "boca_geral.largura":["mouthW",1],"boca_geral.altura":["mouthY",-1],"boca_geral.forma":["lipFull",1],"boca_geral.lateral":["mouthX",1],
+ "queixo_geral.largura":["chinW",1],"queixo_geral.altura":["chinH",1],"queixo_geral.lateral":["chinX",1],
+ "queixo_superior.largura":["chinUpW",1],"queixo_superior.altura":["lowerLip",1],
+ "maxilar.largura":["jawW",1],"maxilar.altura":["jawY",-1],"maxilar.forma":["jawAng",1],
+ "maxilar_superior_interior.largura":["jawMidW",1],
+ "mandibula_inferior_interior.largura":["jawLowW",1]
+};
+const HINT = {
+ fw:"Rosto mais largo em relação à altura",templeW:"Largura das têmporas",templeY:"Posição das têmporas no rosto",foreheadH:"Altura da testa",
+ foreheadW:"Largura da parte alta da testa",browSpan:"Distância entre as pontas externas das sobrancelhas",browGap:"Espaço entre as sobrancelhas",
+ browY:"Distância da sobrancelha até o olho",browInnerY:"Altura da parte interna da sobrancelha",browOuterY:"Altura da ponta externa da sobrancelha",
+ browArch:"Arqueamento da sobrancelha",eyeSpacing:"Distância entre os olhos",eyeLine:"Altura da linha dos olhos no rosto",eyeW:"Largura de cada olho",
+ eyeOpen:"Abertura do olho",socketSpan:"Distância entre os cantos externos dos olhos",browToLid:"Da sobrancelha até a pálpebra de baixo",
+ bridgeW:"Largura da base do nariz entre os olhos",noseLen:"Comprimento do nariz",noseW:"Largura das narinas",noseTipY:"Altura da ponta do nariz",
+ noseProj:"Quanto o nariz sai para a frente (estimado)",noseX:"Desvio lateral da ponta do nariz",cheekW:"Largura das maçãs do rosto",cheekY:"Altura das maçãs do rosto",
+ upperLip:"Espessura do lábio superior",lowerLip:"Espessura do lábio inferior",lipFull:"Volume dos lábios",mouthW:"Largura da boca",mouthY:"Altura da boca entre nariz e queixo",
+ mouthX:"Desvio lateral da boca",chinW:"Largura do queixo",chinUpW:"Largura da parte alta do queixo",chinH:"Altura do queixo",chinX:"Desvio lateral do queixo",
+ jawW:"Largura do maxilar",jawMidW:"Largura do meio do maxilar",jawLowW:"Largura da base da mandíbula",jawAng:"Quanto a mandíbula afina para o queixo",jawY:"Altura do ângulo do maxilar"
+};
+const CALL = { // frases de destaque [baixo, alto]
+ fw:["Rosto alongado","Rosto largo"],templeW:["Têmporas estreitas","Têmporas largas"],foreheadH:["Testa baixa","Testa alta"],
+ browSpan:["Sobrancelhas curtas","Sobrancelhas longas"],browGap:["Sobrancelhas juntas","Sobrancelhas afastadas"],browY:["Sobrancelhas baixas","Sobrancelhas altas"],
+ browArch:["Sobrancelhas retas","Sobrancelhas arqueadas"],eyeSpacing:["Olhos próximos","Olhos afastados"],eyeW:["Olhos pequenos","Olhos grandes"],
+ eyeOpen:["Olhos mais fechados","Olhos bem abertos"],noseLen:["Nariz curto","Nariz longo"],noseW:["Nariz fino","Nariz largo"],noseProj:["Nariz discreto","Nariz projetado"],
+ cheekW:["Bochechas fundas","Bochechas cheias"],mouthW:["Boca pequena","Boca larga"],lipFull:["Lábios finos","Lábios cheios"],chinW:["Queixo estreito","Queixo largo"],
+ chinH:["Queixo curto","Queixo longo"],jawW:["Maxilar estreito","Maxilar marcado e largo"]
+};
+
+/* ---------- Cálculo dos valores ---------- */
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function zOf(feat,key){const s=STATS[key]; if(!s) return 0; const sd=Math.max(s.sd,Math.abs(s.m)*0.012,1e-4); return (feat[key]-s.m)/sd}
+function computeValues(S){
+  const out={};
+  for(const g of GROUPS) for(const [zid,,axes] of g.z) for(const ax of axes){
+    const k=zid+"."+ax, m=MAP[k]; let v=50, kind="man";
+    if(m){
+      let sign=m[1]; if(ax==="lateral"&&S.flip) sign=-sign;
+      const z=zOf(S.feat,m[0])*sign;
+      v=Math.round(clamp(50+clamp(z,-2.2,2.2)*16*S.sens/100,0,100)); kind="med";
+    }
+    if(S.over[k]!=null){v=S.over[k];kind="ov"}
+    out[k]={v,kind,feat:m?m[0]:null};
+  }
+  return out;
+}
+
+/* ---------- Cor dos olhos ---------- */
+const EYE_NAMES={darkBrown:"Castanho-escuro",brown:"Castanho",lightBrown:"Castanho-claro",hazel:"Mel",green:"Verde",blue:"Azul",grey:"Cinza"};
+function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let h=0,s=0;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}return [h,s,l]}
+function eyeColor(src,lm,w,h){
+  const ctx=src.getContext("2d",{willReadFrequently:true}),px=[];
+  for(const [c,e1,e2] of [[468,469,471],[473,474,476]]){
+    if(!lm[c]||!lm[e1]||!lm[e2]) continue;
+    const cx=lm[c].x*w,cy=lm[c].y*h,r=Math.hypot((lm[e1].x-lm[e2].x)*w,(lm[e1].y-lm[e2].y)*h)/2;
+    if(r<3) continue;
+    const R=Math.ceil(r),x0=Math.max(0,Math.floor(cx-R)),y0=Math.max(0,Math.floor(cy-R)),sz=2*R;
+    const im=ctx.getImageData(x0,y0,Math.min(sz,w-x0),Math.min(sz,h-y0));
+    for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++){
+      const dd=Math.hypot(x0+x-cx,y0+y-cy)/r; if(dd<.38||dd>.85) continue;
+      const i=(y*im.width+x)*4,R_=im.data[i],G=im.data[i+1],B=im.data[i+2],lum=.3*R_+.59*G+.11*B;
+      if(lum<22||lum>225) continue; px.push([R_,G,B]);
+    }
+  }
+  if(px.length<12) return null;
+  const med=ch=>{const a=px.map(p=>p[ch]).sort((a,b)=>a-b);return a[a.length>>1]};
+  const rgb=[med(0),med(1),med(2)],[hh,s,l]=rgb2hsl(...rgb);
+  let k;
+  if(s<.14&&l>.3) k="grey";
+  else if(hh>=185&&hh<=265&&s>=.12) k="blue";
+  else if(hh>=70&&hh<185&&s>=.14) k="green";
+  else if(hh>=28&&hh<70&&s>=.38&&l>.3) k="hazel";
+  else if(l<.2) k="darkBrown"; else if(l<.3) k="brown"; else k="lightBrown";
+  return {key:k,rgb};
+}
+
+/* ---------- Estado e telas ---------- */
+const $=id=>document.getElementById(id);
+const S={feat:null,eye:null,over:{},sens:100,flip:false,all:false,dots:true,name:"",thumb:null,q:[],lm:null,src:null,w:0,h:0,id:null};
+let stream=null;
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),1800)}
+function show(which){for(const id of ["pick","cam","shown"]) $(id).classList.toggle("hidden",id!==which)}
+
+async function loadFile(file){
+  if(!file||!file.type.startsWith("image/")){toast("Envie um arquivo de imagem");return}
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);analyse(img,img.naturalWidth,img.naturalHeight)};
+  img.onerror=()=>toast("Não consegui abrir essa imagem");
+  img.src=url;
+}
+async function analyse(el,w0,h0){
+  const sc=Math.min(1,1280/Math.max(w0,h0)),w=Math.round(w0*sc),h=Math.round(h0*sc);
+  const cv=$("cv");cv.width=w;cv.height=h;cv.getContext("2d",{willReadFrequently:true}).drawImage(el,0,0,w,h);
+  $("thumbView").classList.add("hidden");cv.classList.remove("hidden");$("ov").classList.remove("hidden");
+  const ov=$("ov");ov.width=w;ov.height=h;ov.getContext("2d").clearRect(0,0,w,h);
+  show("shown");$("quality").innerHTML='<span class="chip"><span class="spin" style="display:inline-block;vertical-align:-3px;margin-right:6px;border-color:#fff3;border-top-color:var(--lime)"></span>Analisando…</span>';
+  let lmk;
+  try{lmk=await getLandmarker()}catch(e){$("quality").innerHTML='<span class="chip bad">Modelo não carregou. Recarregue a página.</span>';return}
+  const res=lmk.detect(cv);
+  if(!res.faceLandmarks||!res.faceLandmarks.length){
+    $("quality").innerHTML='<span class="chip bad">Nenhum rosto encontrado. Tente uma foto de frente e bem iluminada.</span>';return}
+  // se houver mais de um rosto, usa o maior
+  let best=0,ba=0;res.faceLandmarks.forEach((l,i)=>{const xs=l.map(p=>p.x),a=Math.max(...xs)-Math.min(...xs);if(a>ba){ba=a;best=i}});
+  const lm=res.faceLandmarks[best];
+  const {P,rollDeg}=prepare(lm,w,h),feat=features(P);
+  const q=[];
+  const yawAbs=Math.abs(feat._yaw-(STATS._yaw?STATS._yaw.m:0)),pitDev=Math.abs(feat._pitch-(STATS._pitch?STATS._pitch.m:0));
+  q.push(yawAbs<9?["ok","Frente ok"]:yawAbs<16?["warn","Rosto um pouco virado"]:["bad","Rosto virado: refaça de frente"]);
+  q.push(pitDev<10?["ok","Altura da câmera ok"]:pitDev<18?["warn","Câmera um pouco inclinada"]:["bad","Câmera muito alta ou baixa"]);
+  const fw=Math.hypot(lm[234].x-lm[454].x,(lm[234].y-lm[454].y)*h/w);
+  q.push(fw>.3?["ok","Rosto grande o bastante"]:fw>.2?["warn","Rosto pequeno na foto"]:["bad","Rosto muito pequeno"]);
+  if(Math.abs(rollDeg)>6) q.push(["warn","Cabeça torta ("+Math.round(Math.abs(rollDeg))+"°, corrigido)"]);
+  if(res.faceLandmarks.length>1) q.push(["warn","Mais de um rosto, usei o maior"]);
+  Object.assign(S,{feat,lm,src:cv,w,h,q,eye:eyeColor(cv,lm,w,h),over:{},id:null,name:"",thumb:makeThumb(cv,lm,w,h)});
+  $("quality").innerHTML=q.map(c=>`<span class="chip ${c[0]}">${c[1]}</span>`).join("");
+  drawDots();render();
+  $("result").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function makeThumb(cv,lm,w,h){
+  const xs=lm.map(p=>p.x*w),ys=lm.map(p=>p.y*h),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const s=Math.max(x1-x0,y1-y0)*1.25,cx=(x0+x1)/2,cy=(y0+y1)/2,t=document.createElement("canvas");t.width=t.height=144;
+  t.getContext("2d").drawImage(cv,cx-s/2,cy-s/2,s,s,0,0,144,144);return t.toDataURL("image/jpeg",.72);
+}
+function drawDots(){
+  const ov=$("ov"),c=ov.getContext("2d");c.clearRect(0,0,ov.width,ov.height);
+  if(!S.dots||!S.lm||!S.src) return;
+  const k=ov.width/(ov.clientWidth||400),r=1.5*k;
+  S.lm.forEach((p,i)=>{const x=p.x*ov.width,y=p.y*ov.height,rr=i>=468?r*1.4:r;
+    c.fillStyle="rgba(0,0,0,.55)";c.beginPath();c.arc(x,y,rr+.8*k,0,6.283);c.fill();
+    c.fillStyle=i>=468?"#3cc8ff":"#c6ff2e";c.beginPath();c.arc(x,y,rr,0,6.283);c.fill()});
+}
+
+/* ---------- Render da receita ---------- */
+function slRow(ax,k,val){
+  const v=val.v,p=v>=50,w=Math.abs(v-50)/50*50;
+  const cls=val.kind==="med"?"":val.kind==="ov"?" ov":" man";
+  return `<div class="sl${cls}" title="${val.feat?HINT[val.feat]:"Sem medida pela foto: ajuste no olho dentro do jogo"}">
+    <span class="nm">${AX[ax]}</span>
+    <div class="trk"><i class="${p?"p":"n"}" style="${p?`left:50%;width:${w}%`:`right:50%;width:${w}%`}"></i></div>
+    <input type="number" min="0" max="100" value="${v}" data-k="${k}"></div>`;
+}
+function render(){
+  const vals=computeValues(S);S.vals=vals;
+  const calls=[];
+  for(const key in CALL){const z=zOf(S.feat,key);if(Math.abs(z)>=1.0) calls.push([Math.abs(z),CALL[key][z>0?1:0]])}
+  calls.sort((a,b)=>b[0]-a[0]);
+  let h=`<div class="res-head"><div><div class="kicker">Receita pronta</div><h2>${S.name?esc(S.name):"Seu rosto"}</h2></div>
+    <div class="row"><button class="btn pri" id="btnCopy">Copiar receita</button><button class="btn sec" id="btnSave">Salvar</button></div></div>`;
+  if(S.eye){const nm=EYE_NAMES[S.eye.key];h+=`<div class="card eye"><div class="sw" style="background:rgb(${S.eye.rgb.join(",")})"></div><div><b>Olhos: ${nm}</b><br><span>Estimado pela cor da íris. Confira na foto, a luz engana.</span></div></div>`}
+  if(calls.length) h+=`<div class="card hl"><h4>O que se destaca no seu rosto</h4><div class="chips">${calls.slice(0,7).map(c=>`<span class="chip hi">${c[1]}</span>`).join("")}</div></div>`;
+  h+=`<div class="card hl"><h4>Nome da receita</h4><div class="ctl" style="margin:0;padding:0;border:0"><input type="text" id="nameIn" placeholder="Ex.: Meu jogador" value="${esc(S.name)}" maxlength="40"></div></div>`;
+  h+=`<div class="legend"><span class="l1">Acima de 50</span><span class="l2">Abaixo de 50</span><span class="l3">Fica em 50, ajuste no olho</span></div>`;
+  GROUPS.forEach((g,gi)=>{
+    let nMed=0,body="";
+    for(const [zid,zn,axes] of g.z){
+      const rows=axes.map(ax=>({ax,k:zid+"."+ax,v:vals[zid+"."+ax]}));
+      const meas=rows.filter(r=>r.v.kind!=="man");nMed+=meas.length;
+      const show=S.all?rows:meas;
+      if(!show.length) continue;
+      body+=`<div class="zone"><h5>${zn}<span>${meas.length}/${rows.length} medidos</span></h5>${show.map(r=>slRow(r.ax,r.k,r.v)).join("")}</div>`;
+    }
+    if(!body) body=`<div class="zone"><p style="font-size:13px;color:var(--muted)">Nenhum slider desta parte é medido pela foto. Ative “Mostrar também os sliders que ficam em 50” para ver a lista.</p></div>`;
+    h+=`<details class="zg" ${gi<3?"open":""}><summary>${g.n}<small>${nMed} medidos</small></summary>${body}</details>`;
+  });
+  h+=`<div class="note">Escolha no jogo a cabeça base mais parecida com a sua, depois digite os valores zona por zona. Pontos que a foto não mede (orelhas, dentes, coroa do crânio, profundidades) ficam em 50. Use o campo numérico para corrigir qualquer valor, ele vira verde-água e entra na receita copiada.</div>`;
+  const keep=document.activeElement&&document.activeElement.id==="nameIn";
+  $("result").innerHTML=h;$("result").classList.remove("hidden");$("emptyOut").classList.add("hidden");
+  if(keep){const n=$("nameIn");n.focus();n.setSelectionRange(n.value.length,n.value.length)}
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function recipeText(){
+  const vals=S.vals;let t=`RECEITA FACEBUILDER FC${S.name?" · "+S.name:""}\n`;
+  if(S.eye) t+=`Olhos: ${EYE_NAMES[S.eye.key]}\n`;
+  t+=`(valores de 0 a 100, o padrão do jogo é 50)\n`;
+  for(const g of GROUPS){
+    let blk="";
+    for(const [zid,zn,axes] of g.z){
+      const parts=axes.filter(ax=>vals[zid+"."+ax].kind!=="man").map(ax=>`${AX[ax]} ${vals[zid+"."+ax].v}`);
+      if(parts.length) blk+=`  ${zn}: ${parts.join(" · ")}\n`;
+    }
+    if(blk) t+=`\n[${g.n}]\n${blk}`;
+  }
+  return t+`\nTodo o resto fica em 50.`;
+}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  toast("Receita copiada");
+}
+
+/* ---------- Receitas salvas ---------- */
+const KEY="facebuilder_fc_v1";
+const getSaved=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]}};
+const putSaved=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){toast("Sem espaço para salvar")}refreshCount()};
+function refreshCount(){$("savedCount").textContent=getSaved().length}
+function saveCurrent(){
+  if(!S.feat) return;
+  const a=getSaved(),rec={id:S.id||Date.now(),name:S.name||"Sem nome",date:new Date().toLocaleDateString("pt-BR"),feat:S.feat,eye:S.eye,over:S.over,sens:S.sens,flip:S.flip,thumb:S.thumb};
+  const i=a.findIndex(r=>r.id===rec.id);if(i>=0)a[i]=rec;else a.unshift(rec);
+  S.id=rec.id;putSaved(a);toast("Receita salva");
+}
+function openSaved(){
+  const a=getSaved();
+  $("savedList").innerHTML=a.length?a.map(r=>`<div class="si"><img src="${r.thumb||""}" alt=""><div><b>${esc(r.name)}</b><small>${r.date}${r.eye?" · olhos "+EYE_NAMES[r.eye.key].toLowerCase():""}</small></div>
+    <button class="btn sec" data-open="${r.id}">Abrir</button><button class="btn ghost" data-del="${r.id}">Apagar</button></div>`).join(""):`<p style="color:var(--muted);font-size:14px">Nenhuma receita salva ainda.</p>`;
+  $("savedModal").classList.add("on");
+}
+function loadSaved(id){
+  const r=getSaved().find(x=>String(x.id)===String(id));if(!r) return;
+  Object.assign(S,{feat:r.feat,eye:r.eye,over:r.over||{},sens:r.sens||100,flip:!!r.flip,name:r.name==="Sem nome"?"":r.name,thumb:r.thumb,id:r.id,lm:null,src:null,q:[]});
+  $("sens").value=S.sens;$("sensVal").textContent=S.sens+"%";$("optFlip").checked=S.flip;
+  const tv=$("thumbView");tv.src=r.thumb;tv.classList.remove("hidden");$("cv").classList.add("hidden");$("ov").classList.add("hidden");
+  $("quality").innerHTML='<span class="chip">Receita salva (a foto original não é guardada)</span>';
+  show("shown");render();$("savedModal").classList.remove("on");
+}
+
+/* ---------- Câmera ---------- */
+async function camOn(){
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user",width:{ideal:1280},height:{ideal:960}},audio:false});
+    const v=$("video");v.srcObject=stream;await v.play();show("cam");
+  }catch(e){toast("Não consegui abrir a câmera. Use “Enviar foto”.")}
+}
+function camOff(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("video").srcObject=null}
+
+/* ---------- Eventos ---------- */
+$("btnFile").onclick=()=>$("file").click();
+$("file").onchange=e=>{const f=e.target.files[0];if(f)loadFile(f);e.target.value=""};
+$("btnCam").onclick=camOn;
+$("btnCamOff").onclick=()=>{camOff();show("pick")};
+$("btnShot").onclick=()=>{const v=$("video");const c=document.createElement("canvas");c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);camOff();analyse(c,c.width,c.height)};
+$("btnNew").onclick=()=>{S.feat=null;show("pick");$("result").classList.add("hidden");$("emptyOut").classList.remove("hidden")};
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+window.addEventListener("paste",e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it)loadFile(it.getAsFile())});
+$("sens").oninput=e=>{S.sens=+e.target.value;$("sensVal").textContent=S.sens+"%";if(S.feat)render()};
+$("optDots").onchange=e=>{S.dots=e.target.checked;drawDots()};
+$("optFlip").onchange=e=>{S.flip=e.target.checked;if(S.feat)render()};
+$("optAll").onchange=e=>{S.all=e.target.checked;if(S.feat)render()};
+$("btnSaved").onclick=openSaved;
+$("btnSavedClose").onclick=()=>$("savedModal").classList.remove("on");
+$("savedModal").onclick=e=>{if(e.target.id==="savedModal")e.target.classList.remove("on")};
+$("savedList").onclick=e=>{
+  const o=e.target.dataset.open,d=e.target.dataset.del;
+  if(o) loadSaved(o);
+  if(d){putSaved(getSaved().filter(r=>String(r.id)!==d));openSaved()}
+};
+$("result").addEventListener("click",e=>{
+  if(e.target.id==="btnCopy") copyText(recipeText());
+  if(e.target.id==="btnSave") saveCurrent();
+});
+$("result").addEventListener("change",e=>{
+  const k=e.target.dataset&&e.target.dataset.k;
+  if(k){const v=clamp(Math.round(+e.target.value||0),0,100);S.over[k]=v;render()}
+});
+$("result").addEventListener("input",e=>{if(e.target.id==="nameIn")S.name=e.target.value});
+$("result").addEventListener("keydown",e=>{if(e.target.id==="nameIn"&&e.key==="Enter"){render()}});
+$("result").addEventListener("focusout",e=>{if(e.target.id==="nameIn"){const h=document.querySelector(".res-head h2");if(h)h.textContent=S.name||"Seu rosto"}});
+
+refreshCount();
+getLandmarker();
+window.FB={getLandmarker,prepare,features,STATS,analyse,S,computeValues};
+</script>
+</body>
+</html>
